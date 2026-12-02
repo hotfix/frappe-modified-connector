@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-02
+
+First release.
+
 ### Added
 
 - App logo (apps screen and README).
@@ -35,3 +39,6 @@ All notable changes to this project are documented here. The format follows
   Desktop Icon.
 - German setup guide, also served on the site at `/modified-shop-guide`, and German translation.
 - CI: ruff and the server test suite on every push and pull request.
+
+[Unreleased]: https://github.com/hotfix/frappe-modified-connector/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/hotfix/frappe-modified-connector/releases/tag/v0.1.0
