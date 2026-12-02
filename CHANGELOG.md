@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
+- App logo (apps screen and README).
 - Order import: shop orders are imported as Sales Invoices every 5 minutes (or with **Import Orders Now**),
   with customer, contact and addresses created or reused. Gross prices, Item Tax Templates from the Tax Map,
   shipping split over the tax rates, coupons and discounts as a discount on the grand total, and a check of
