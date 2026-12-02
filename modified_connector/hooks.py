@@ -12,7 +12,7 @@ required_apps = ["frappe/erpnext"]
 add_to_apps_screen = [
 	{
 		"name": "modified_connector",
-		"logo": "/assets/modified_connector/images/logo.svg",
+		"logo": "/assets/modified_connector/images/logo.png",
 		"title": "modified Shop",
 		"route": "/desk/modified-shops",
 		"has_permission": "modified_connector.install.has_app_permission",
