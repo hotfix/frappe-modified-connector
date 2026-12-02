@@ -110,7 +110,7 @@ class TestModifiedShop(IntegrationTestCase):
 
 		with patch("modified_connector.api.client.ModifiedClient.me") as me:
 			me.return_value = {"user": "u", "permissions": ["x"]}
-			self.assertEqual(test_connection(self.shop.name), {"user": "u"})
+			self.assertEqual(test_connection(self.shop.name), {"user": self.shop.api_username})
 
 	def test_log(self):
 		from modified_connector.utils import log

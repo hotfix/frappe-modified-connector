@@ -11,7 +11,8 @@
   "status",
   "message",
   "ref_doctype",
-  "ref_name"
+  "ref_name",
+  "title"
  ],
  "fields": [
   {
@@ -20,7 +21,8 @@
    "label": "Shop",
    "options": "Modified Shop",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "read_only": 1
   },
   {
    "fieldname": "operation",
@@ -28,14 +30,16 @@
    "label": "Operation",
    "options": "Import\nStock\nTracking\nItem",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "read_only": 1
   },
   {
    "fieldname": "reference",
    "fieldtype": "Data",
    "label": "Reference",
    "in_list_view": 1,
-   "search_index": 1
+   "search_index": 1,
+   "read_only": 1
   },
   {
    "fieldname": "status",
@@ -43,24 +47,37 @@
    "label": "Status",
    "options": "Success\nError\nSkipped",
    "in_list_view": 1,
-   "in_standard_filter": 1
+   "in_standard_filter": 1,
+   "read_only": 1
   },
   {
    "fieldname": "message",
    "fieldtype": "Long Text",
-   "label": "Message"
+   "label": "Message",
+   "read_only": 1,
+   "in_list_view": 1
   },
   {
    "fieldname": "ref_doctype",
    "fieldtype": "Link",
    "label": "Reference DocType",
-   "options": "DocType"
+   "options": "DocType",
+   "read_only": 1
   },
   {
    "fieldname": "ref_name",
    "fieldtype": "Dynamic Link",
    "label": "Reference Name",
-   "options": "ref_doctype"
+   "options": "ref_doctype",
+   "read_only": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
   }
  ],
  "in_create": 1,
@@ -88,5 +105,7 @@
  ],
  "sort_field": "creation",
  "sort_order": "DESC",
- "states": []
+ "states": [],
+ "title_field": "title",
+ "show_title_field_in_link": 0
 }

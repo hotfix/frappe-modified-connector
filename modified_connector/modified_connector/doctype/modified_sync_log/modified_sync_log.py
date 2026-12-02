@@ -7,8 +7,17 @@ from modified_connector.sync import order_import
 
 
 class ModifiedSyncLog(Document):
+	def before_insert(self):
+		self.title = log_title(self.operation, self.reference)
+
 	def onload(self):
 		self.set_onload("can_retry", can_retry(self))
+
+
+def log_title(operation: str | None, reference: str | None) -> str:
+	"""Readable title for the form header, breadcrumbs and links, e.g. "Import 1234"."""
+	reference = _("Import run") if reference == order_import.RUN_REFERENCE else reference
+	return " ".join(part for part in (_(operation or ""), reference or "") if part)
 
 
 def can_retry(doc) -> bool:

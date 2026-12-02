@@ -68,7 +68,8 @@
    "fieldtype": "Check",
    "label": "Enabled",
    "in_list_view": 1,
-   "description": "Only enabled shops are imported and synchronised by the scheduler. Keep it off until the connection test succeeds."
+   "description": "Only enabled shops are imported and synchronised by the scheduler. Keep it off until the connection test succeeds.",
+   "in_standard_filter": 1
   },
   {
    "fieldname": "base_url",
@@ -103,7 +104,8 @@
    "fieldtype": "Datetime",
    "label": "Last Import",
    "read_only": 1,
-   "description": "Set by the importer after each run. Not editable."
+   "description": "Set by the importer after each run. Not editable.",
+   "in_list_view": 1
   },
   {
    "fieldname": "retry_window_days",
@@ -124,7 +126,8 @@
    "label": "Company",
    "options": "Company",
    "reqd": 1,
-   "description": "Company that owns the invoices, e.g. 'My Company GmbH'. The sales taxes template must belong to it."
+   "description": "Company that owns the invoices, e.g. 'My Company GmbH'. The sales taxes template must belong to it.",
+   "in_list_view": 1
   },
   {
    "fieldname": "warehouse",

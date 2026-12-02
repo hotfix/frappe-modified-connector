@@ -84,7 +84,9 @@ function apply_shop_options(frm) {
 		set_extra_description(
 			frm,
 			fieldname,
-			options.length && value && !label_of(options, value)
+			!options.length
+				? __("The default is an assumption. Check it after Load Shop Data.")
+				: value && !label_of(options, value)
 				? __("ID {0} is not in the loaded shop data.", [esc(value)])
 				: ""
 		);
@@ -145,6 +147,13 @@ function apply_shop_options(frm) {
 			  ])
 			: ""
 	);
+	const pay_grid = frm.get_field("payment_map").grid;
+	const pay_button = __("Add Shop Payment Classes");
+	if (shop_options(frm, "Payment Class").length && frm.has_perm("write")) {
+		pay_grid.add_custom_button(pay_button, () => add_missing_payment_classes(frm));
+	} else if (pay_grid.custom_buttons && pay_grid.custom_buttons[pay_button]) {
+		pay_grid.custom_buttons[pay_button].addClass("hidden");
+	}
 	const tax_grid = frm.get_field("tax_map").grid;
 	const button = __("Add Shop Tax Rates");
 	if (rates.length && frm.has_perm("write")) {
@@ -389,6 +398,42 @@ function take_over_missing_items(frm) {
 	});
 }
 
+// Prefill empty defaults of a new shop from the site's settings.
+function set_new_shop_defaults(frm) {
+	const sources = {
+		warehouse: ["Stock Settings", "default_warehouse"],
+		customer_group: ["Selling Settings", "customer_group"],
+		territory: ["Selling Settings", "territory"],
+	};
+	for (const [fieldname, [doctype, field]] of Object.entries(sources)) {
+		if (frm.doc[fieldname]) continue;
+		frappe.db.get_single_value(doctype, field).then((value) => {
+			if (value && frm.is_new() && !frm.doc[fieldname]) frm.set_value(fieldname, value);
+		});
+	}
+}
+
+function add_missing_payment_classes(frm) {
+	const present = (frm.doc.payment_map || []).map((row) => row.payment_class);
+	const missing = shop_options(frm, "Payment Class").filter((p) => !present.includes(p.value));
+	if (!missing.length) {
+		frappe.show_alert({
+			message: __("All payment classes of the shop are in the Payment Map."),
+			indicator: "green",
+		});
+		return;
+	}
+	for (const p of missing) frm.add_child("payment_map", { payment_class: p.value });
+	frm.refresh_field("payment_map");
+	frappe.show_alert(
+		{
+			message: __("{0} rows added. Choose the Mode of Payment in each new row.", [missing.length]),
+			indicator: "blue",
+		},
+		7
+	);
+}
+
 frappe.ui.form.on("Modified Shop", {
 	setup(frm) {
 		frm.set_query("warehouse", () => {
@@ -422,6 +467,10 @@ frappe.ui.form.on("Modified Shop", {
 		apply_shop_options(frm);
 	},
 
+	onload(frm) {
+		if (frm.is_new()) set_new_shop_defaults(frm);
+	},
+
 	refresh(frm) {
 		set_autocomplete(frm, "api_password", "new-password");
 		frm.trigger("set_status_intro");
@@ -437,10 +486,11 @@ frappe.ui.form.on("Modified Shop", {
 					method: API + "test_connection",
 					args: { shop: frm.doc.name },
 					freeze: true,
+					freeze_message: __("Testing the connection …"),
 					callback: (r) => {
 						frappe.msgprint({
 							title: __("Connection OK"),
-							message: `<pre>${frappe.utils.escape_html(JSON.stringify(r.message, null, 2))}</pre>`,
+							message: __("Login as {0} succeeded.", [esc((r.message || {}).user || "")]),
 							indicator: "green",
 						});
 					},
@@ -451,11 +501,19 @@ frappe.ui.form.on("Modified Shop", {
 		frm.add_custom_button(
 			__("Import Orders Now"),
 			() =>
-				queue_action(
-					frm,
-					"import_now",
-					__("Import started — results appear in the Sync Log and as Sales Invoices"),
-					__("Import already running")
+				frappe.confirm(
+					frm.doc.submit_invoices
+						? __(
+								"Import orders now? Sales Invoices are created and submitted, with payments where configured. This cannot be undone."
+						  )
+						: __("Import orders now? Sales Invoices are created as drafts."),
+					() =>
+						queue_action(
+							frm,
+							"import_now",
+							__("Import started — results appear in the Sync Log and as Sales Invoices"),
+							__("Import already running")
+						)
 				),
 			group
 		);
@@ -463,11 +521,13 @@ frappe.ui.form.on("Modified Shop", {
 			frm.add_custom_button(
 				__("Sync Stock Now"),
 				() =>
-					queue_action(
-						frm,
-						"sync_stock_now",
-						__("Stock sync started"),
-						__("Stock sync already running")
+					frappe.confirm(__("Send the stock levels to the shop now?"), () =>
+						queue_action(
+							frm,
+							"sync_stock_now",
+							__("Stock sync started"),
+							__("Stock sync already running")
+						)
 					),
 				group
 			);
@@ -476,9 +536,13 @@ frappe.ui.form.on("Modified Shop", {
 
 	set_status_intro(frm) {
 		const guide = `<a href="/modified-shop-guide">${__("Setup guide")}</a>`;
-		if (frm.is_new() || !frm.doc.enabled) {
+		if (frm.is_new()) {
 			frm.set_intro(
-				__("Fill in the tabs, test the connection, then enable the shop.") + " " + guide,
+				__(
+					"Save the access data and defaults first. Then Test Connection and Load Shop Data appear under Actions."
+				) +
+					" " +
+					guide,
 				"blue"
 			);
 			return;
@@ -508,9 +572,12 @@ frappe.ui.form.on("Modified Shop", {
 						`<a href="/desk/integration-log-entry?source=Modified%20Shop">${__("Integration Log")}</a>`
 					);
 				}
+				const disabled = frm.doc.enabled
+					? ""
+					: `<b>${__("The shop is disabled. Nothing is imported until you enable it.")}</b><br>`;
 				frm.set_intro(
-					`${frappe.utils.escape_html(parts.join(" · "))}<br>${links.join(" · ")}`,
-					s.errors ? "red" : "green"
+					`${disabled}${frappe.utils.escape_html(parts.join(" · "))}<br>${links.join(" · ")}`,
+					s.errors ? "red" : frm.doc.enabled ? "green" : "orange"
 				);
 			},
 		});

@@ -1,4 +1,4 @@
-# Einrichtung der Anbindung an einen modified-Shop
+# Einrichtung der Anbindung an einen modified Shop
 
 Diese Anleitung führt Schritt für Schritt durch die Einrichtung der App **Modified Connector**. Sie verbindet
 ERPNext mit einem Shop, der mit modified eCommerce betrieben wird, und holt die Bestellungen über die REST-API
@@ -6,7 +6,7 @@ des Shops (`/api/v1`) ab. Alle Beispielwerte (Shop-Adresse, Firmenname, Kontonam
 durch Ihre eigenen Werte ersetzen.
 
 Sie finden die Anbindung auf der Startseite von ERPNext als Kachel **modified Shop**. Sie öffnet den
-Arbeitsbereich **modified Shops** (`/desk/modified-shops`). Dessen Seitenleiste enthält: **Modified-Shop** (die
+Arbeitsbereich **modified Shops** (`/desk/modified-shops`). Dessen Seitenleiste enthält: **modified Shop** (die
 Einstellungen), **Modified-Synchronisationsprotokoll**, unter *Ergebnisse* die **Ausgangsrechnungen**,
 **Zahlungen**, **Lieferscheine** und **Kunden** sowie unter *Hilfe* diese Einrichtungsanleitung.
 
@@ -124,9 +124,9 @@ Regel der Fall; sonst fragen Sie Ihren Administrator).
   Artikeln ändern, Sendungsnummern und Einträge im Bestellverlauf hinzufügen und den Bestellstatus ändern.
 - Der Shop muss per **HTTPS** erreichbar sein, weil das API-Passwort bei jeder Anmeldung übertragen wird.
 
-## 4. Den Modified-Shop anlegen – Feld für Feld
+## 4. Den modified Shop anlegen – Feld für Feld
 
-Öffnen Sie in der Seitenleiste **modified Shops** die Liste **Modified-Shop** und legen Sie einen neuen Eintrag
+Öffnen Sie in der Seitenleiste **modified Shops** die Liste **modified Shop** und legen Sie einen neuen Eintrag
 an. Das Formular hat vier Reiter. Lassen Sie beim ersten Speichern *Aktiviert*, *Rechnungen buchen* und
 *Bestand synchronisieren* aus.
 
@@ -284,7 +284,7 @@ In beiden Fällen gilt:
 
 ## 6. Erster Start
 
-1. Stammdaten aus Abschnitt 2 anlegen, den Modified-Shop wie in Abschnitt 4 ausfüllen (noch **nicht**
+1. Stammdaten aus Abschnitt 2 anlegen, den modified Shop wie in Abschnitt 4 ausfüllen (noch **nicht**
    aktiviert) und speichern. Oben im Formular steht: „Füllen Sie die Reiter aus, testen Sie die Verbindung und
    aktivieren Sie dann den Shop.“
 2. Menü **Aktionen** → **Verbindung testen**. Bei Erfolg erscheint „Verbindung erfolgreich“ mit den Daten des
@@ -323,7 +323,7 @@ Die Schaltflächen erscheinen erst, wenn der Shop gespeichert ist. „Bestellung
 - **Zahlungen** (Zahlungseingang): beim Buchen von Rechnungen mit *Bei Bestellung bezahlt*; die Bestellnummer
   steht als Referenz darin.
 - **Lieferscheine**: nur bei Bestellungen mit Streckengeschäfts-Artikeln (siehe Abschnitt 1).
-- **Kunden**: neu angelegte Shop-Kunden tragen den Shop-Namen im Feld *Modified-Shop*.
+- **Kunden**: neu angelegte Shop-Kunden tragen den Shop-Namen im Feld *modified Shop*.
 - **Modified-Synchronisationsprotokoll**: je Eintrag Shop, *Vorgang* (Importieren = Bestellimport, Lager =
   Bestandsmeldung, Sendungsverfolgung, Artikel = angelegter Artikel), *Referenz* (Bestellnummer bzw. Abgleichwert des Artikels: Artikelnummer bzw. EAN), *Status* (Erfolgreich,
   Fehler, Übersprungen) und der Meldungstext.

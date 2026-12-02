@@ -1,5 +1,5 @@
 app_name = "modified_connector"
-app_title = "Modified Connector"
+app_title = "modified Shop"
 app_publisher = "hotfix"
 app_description = "Connector for modified eCommerce shops"
 app_email = "1499166+hotfix@users.noreply.github.com"

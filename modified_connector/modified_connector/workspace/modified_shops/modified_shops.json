@@ -19,14 +19,39 @@
  "icon": "store",
  "indicator_color": "blue",
  "sequence_id": 101.0,
- "content": "[{\"id\": \"sc_shop\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Modified Shop\", \"col\": 3}}, {\"id\": \"sc_log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Modified Sync Log\", \"col\": 3}}, {\"id\": \"sc_invoice\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Sales Invoice\", \"col\": 3}}, {\"id\": \"sc_guide\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Setup Guide\", \"col\": 3}}]",
+ "content": "[{\"id\": \"h_start\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Quick start</span>\", \"col\": 12}}, {\"id\": \"p_start\", \"type\": \"paragraph\", \"data\": {\"text\": \"1. Create a modified Shop and save it. 2. Test the connection and load the shop data. 3. Enable the shop; orders are imported every 5 minutes.\", \"col\": 12}}, {\"id\": \"nc_err\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Modified Import Errors\", \"col\": 4}}, {\"id\": \"sc_shop\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"modified Shop\", \"col\": 3}}, {\"id\": \"sc_log\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shop Sync Log\", \"col\": 3}}, {\"id\": \"sc_invoice\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Shop Orders\", \"col\": 3}}, {\"id\": \"sc_guide\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Setup Guide\", \"col\": 3}}]",
  "charts": [],
- "number_cards": [],
+ "number_cards": [
+  {
+   "label": "Import Errors",
+   "number_card_name": "Modified Import Errors"
+  }
+ ],
  "shortcuts": [
-  {"type": "DocType", "link_to": "Modified Shop", "doc_view": "List", "label": "Modified Shop"},
-  {"type": "DocType", "link_to": "Modified Sync Log", "doc_view": "List", "label": "Modified Sync Log"},
-  {"type": "DocType", "link_to": "Sales Invoice", "doc_view": "List", "label": "Sales Invoice"},
-  {"type": "URL", "url": "/modified-shop-guide", "label": "Setup Guide"}
+  {
+   "type": "DocType",
+   "link_to": "Modified Shop",
+   "doc_view": "List",
+   "label": "modified Shop"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Modified Sync Log",
+   "doc_view": "List",
+   "label": "Shop Sync Log"
+  },
+  {
+   "type": "DocType",
+   "link_to": "Sales Invoice",
+   "doc_view": "List",
+   "label": "Shop Orders",
+   "stats_filter": "{\"modified_shop\": [\"is\", \"set\"]}"
+  },
+  {
+   "type": "URL",
+   "url": "/modified-shop-guide",
+   "label": "Setup Guide"
+  }
  ],
  "links": [],
  "quick_lists": [],

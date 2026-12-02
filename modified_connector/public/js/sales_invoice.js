@@ -5,7 +5,16 @@ frappe.ui.form.on("Sales Invoice", {
 			__("Send Tracking Number"),
 			() => {
 				frappe.prompt(
-					{ fieldname: "tracking_number", fieldtype: "Data", label: __("Tracking Number"), reqd: 1 },
+					[
+						{ fieldname: "tracking_number", fieldtype: "Data", label: __("Tracking Number"), reqd: 1 },
+						{
+							fieldname: "tracking_note",
+							fieldtype: "HTML",
+							options: `<p class="text-muted small">${__(
+								"The shop notifies the customer by email and sets the status Shipped."
+							)}</p>`,
+						},
+					],
 					(values) => {
 						frappe.call({
 							method: "modified_connector.sync.shipping.send_tracking",

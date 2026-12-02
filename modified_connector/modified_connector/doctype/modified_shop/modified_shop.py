@@ -144,9 +144,10 @@ class ModifiedShop(Document):
 @frappe.whitelist()
 def test_connection(shop: str) -> dict:
 	frappe.only_for("System Manager")
-	me = frappe.get_doc("Modified Shop", shop).get_client().me()
-	me.pop("permissions", None)
-	return me
+	doc = frappe.get_doc("Modified Shop", shop)
+	doc.get_client().me()  # raises on a failed login or connection
+	# Only what the form shows; the raw answer of the shop contains user data.
+	return {"user": doc.api_username}
 
 
 @frappe.whitelist(methods=["POST"])

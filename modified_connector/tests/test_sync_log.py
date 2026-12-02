@@ -207,3 +207,36 @@ class TestLogOnceLanguage(IntegrationTestCase):
 		from modified_connector.utils import log_once
 
 		self.assertTrue(log_once(shop, "Import", "L2", "Skipped", "x"))
+
+
+class TestSyncLogUsability(IntegrationTestCase):
+	def test_fields_read_only_and_message_listed(self):
+		meta = frappe.get_meta("Modified Sync Log")
+		for f in meta.fields:
+			self.assertTrue(f.read_only, f.fieldname)
+		self.assertTrue(meta.get_field("message").in_list_view)
+		self.assertEqual(meta.title_field, "title")
+
+	def test_title_is_readable(self):
+		shop = make_test_shop()
+		doc = frappe.get_doc(
+			{
+				"doctype": "Modified Sync Log",
+				"shop": shop.name,
+				"operation": "Import",
+				"reference": "4711",
+				"status": "Error",
+				"message": "x",
+			}
+		).insert(ignore_permissions=True)
+		self.assertIn("4711", doc.title)
+		run = frappe.get_doc(
+			{
+				"doctype": "Modified Sync Log",
+				"shop": shop.name,
+				"operation": "Import",
+				"reference": order_import.RUN_REFERENCE,
+				"status": "Error",
+			}
+		).insert(ignore_permissions=True)
+		self.assertNotIn("(run)", run.title)

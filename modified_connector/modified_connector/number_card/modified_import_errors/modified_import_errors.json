@@ -1,0 +1,22 @@
+{
+ "aggregate_function_based_on": "",
+ "creation": "2026-12-02 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Number Card",
+ "document_type": "Modified Sync Log",
+ "dynamic_filters_json": "[]",
+ "filters_json": "[[\"Modified Sync Log\",\"status\",\"=\",\"Error\",false],[\"Modified Sync Log\",\"operation\",\"=\",\"Import\",false]]",
+ "function": "Count",
+ "idx": 0,
+ "is_public": 1,
+ "is_standard": 1,
+ "label": "Import Errors",
+ "modified": "2026-12-02 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Modified Connector",
+ "name": "Modified Import Errors",
+ "owner": "Administrator",
+ "show_percentage_stats": 0,
+ "stats_time_interval": "Daily",
+ "type": "Document Type"
+}

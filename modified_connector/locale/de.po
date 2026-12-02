@@ -132,22 +132,22 @@ msgstr "Letzter Import"
 #. Name of a DocType
 #: modified_connector/modified_connector/doctype/modified_shop/modified_shop.json:243
 msgid "Modified Shop"
-msgstr "Modified-Shop"
+msgstr "modified Shop"
 
 #. Name of a DocType
 #: modified_connector/modified_connector/doctype/modified_shop_payment_map/modified_shop_payment_map.json:42
 msgid "Modified Shop Payment Map"
-msgstr "Modified-Shop-Zahlungszuordnung"
+msgstr "modified-Shop-Zahlungszuordnung"
 
 #. Name of a DocType
 #: modified_connector/modified_connector/doctype/modified_shop_tax_map/modified_shop_tax_map.json:34
 msgid "Modified Shop Tax Map"
-msgstr "Modified-Shop-Steuerzuordnung"
+msgstr "modified-Shop-Steuerzuordnung"
 
 #. Name of a DocType
 #: modified_connector/modified_connector/doctype/modified_sync_log/modified_sync_log.json:72
 msgid "Modified Sync Log"
-msgstr "Modified-Synchronisationsprotokoll"
+msgstr "modified-Shop-Protokoll"
 
 #: modified_connector/sync/order_import.py:75
 #, python-brace-format
@@ -578,7 +578,7 @@ msgstr "Shop"
 #. Menu group of the shop actions on the Sales Invoice
 msgctxt "Sales Invoice"
 msgid "Modified"
-msgstr "Modified-Shop"
+msgstr "modified Shop"
 
 #. Load Shop Data: field labels and descriptions, messages of modified_shop.py/.js
 msgid "Load Shop Data"
@@ -609,7 +609,7 @@ msgid "Values loaded from the shop, only used to pick by name. Not editable here
 msgstr "Aus dem Shop geladene Werte, nur zur Auswahl nach Namen. Hier nicht bearbeitbar."
 
 msgid "Modified Shop Option"
-msgstr "Modified-Shop-Wert"
+msgstr "modified-Shop-Wert"
 
 msgid "Shop ID"
 msgstr "Shop-ID"
@@ -820,3 +820,66 @@ msgstr "Lager {0} ist ein Gruppenlager. Wählen Sie ein Lager, das Bestand führ
 
 msgid "Warehouse {0} does not belong to company {1}."
 msgstr "Lager {0} gehört nicht zum Unternehmen {1}."
+
+msgid "modified Shop"
+msgstr "modified Shop"
+
+msgid "modified Shops"
+msgstr "modified Shops"
+
+msgid "Shop Orders"
+msgstr "Shop-Bestellungen"
+
+msgid "Shop Sync Log"
+msgstr "Shop-Protokoll"
+
+msgid "Import Errors"
+msgstr "Importfehler"
+
+msgid "Import run"
+msgstr "Importlauf"
+
+msgid "Testing the connection …"
+msgstr "Verbindung wird getestet …"
+
+msgid "Login as {0} succeeded."
+msgstr "Anmeldung als {0} erfolgreich."
+
+msgid "Import orders now? Sales Invoices are created and submitted, with payments where configured. This cannot be undone."
+msgstr "Bestellungen jetzt importieren? Es werden Ausgangsrechnungen angelegt und gebucht, bei entsprechender Einstellung auch Zahlungen. Das lässt sich nicht rückgängig machen."
+
+msgid "Import orders now? Sales Invoices are created as drafts."
+msgstr "Bestellungen jetzt importieren? Es werden Ausgangsrechnungen als Entwurf angelegt."
+
+msgid "Send the stock levels to the shop now?"
+msgstr "Bestände jetzt an den Shop übertragen?"
+
+msgid "Save the access data and defaults first. Then Test Connection and Load Shop Data appear under Actions."
+msgstr "Speichern Sie zuerst Zugangsdaten und Standardwerte. Danach erscheinen unter Aktionen „Verbindung testen“ und „Shop-Daten laden“."
+
+msgid "The shop is disabled. Nothing is imported until you enable it."
+msgstr "Der Shop ist deaktiviert. Es wird nichts importiert, bis Sie ihn aktivieren."
+
+msgid "The default is an assumption. Check it after Load Shop Data."
+msgstr "Der Standardwert ist eine Annahme. Prüfen Sie ihn nach „Shop-Daten laden“."
+
+msgid "Add Shop Payment Classes"
+msgstr "Zahlungsarten des Shops ergänzen"
+
+msgid "All payment classes of the shop are in the Payment Map."
+msgstr "Alle Zahlungsarten des Shops stehen in der Zahlungszuordnung."
+
+msgid "{0} rows added. Choose the Mode of Payment in each new row."
+msgstr "{0} Zeilen ergänzt. Wählen Sie in jeder neuen Zeile die Zahlungsweise."
+
+msgid "The shop notifies the customer by email and sets the status Shipped."
+msgstr "Der Shop benachrichtigt den Kunden per E-Mail und setzt den Status „Versendet“."
+
+msgid "Quick start"
+msgstr "Schnellstart"
+
+msgid "1. Create a modified Shop and save it. 2. Test the connection and load the shop data. 3. Enable the shop; orders are imported every 5 minutes."
+msgstr "1. modified Shop anlegen und speichern. 2. Verbindung testen und Shop-Daten laden. 3. Shop aktivieren; Bestellungen werden alle 5 Minuten importiert."
+
+msgid "<span class=\"h4\">Quick start</span>"
+msgstr "<span class=\"h4\">Schnellstart</span>"

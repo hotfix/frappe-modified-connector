@@ -6,6 +6,27 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- One name everywhere: "modified Shop" / "modified Shops" (apps screen, workspace, doctype labels, guide).
+- Workspace: quick start text, a number card with import errors, and the invoice shortcut shows only shop orders.
+- **Test Connection** shows one sentence instead of the raw answer of the shop; **Import Orders Now** and
+  **Sync Stock Now** ask for confirmation first.
+- A new shop prefills warehouse, customer group and territory from the site settings; the status and carrier
+  defaults say they are assumptions until the shop data is loaded.
+- The disabled shop shows its statistics and a warning; the new-shop hint no longer promises buttons that are not there yet.
+- Shop list also shows company and last import; the Sales Invoice tracking prompt says the customer is notified.
+
+### Added
+
+- Payment Map: button **Add Shop Payment Classes** (like the one for tax rates).
+- Sync Log: readable title, message in the list, run-level entries shown as "Importlauf".
+
+### Fixed
+
+- Sync Log entries can no longer be edited by users (all fields read-only), so the audit trail and the Retry
+  logic cannot be falsified.
+
 ## [0.1.0] - 2026-12-02
 
 First release.

@@ -108,3 +108,12 @@ class TestShopActions(ShopTestCase):
 			("Modified Sync Log", "shop"),
 		):
 			self.assertIn(expected, links)
+
+
+class TestTestConnection(ShopTestCase):
+	def test_returns_only_the_user(self):
+		shop = make_test_shop()
+		with patch.object(ms.ModifiedShop, "get_client") as get_client:
+			get_client.return_value.me.return_value = {"customers_email_address": "x@example.com"}
+			result = ms.test_connection(shop.name)
+		self.assertEqual(result, {"user": shop.api_username})
