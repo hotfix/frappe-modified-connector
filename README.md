@@ -1,4 +1,4 @@
-<img src="modified_connector/public/images/logo.png" alt="" width="96" align="right">
+<p><img src="modified_connector/public/images/logo.png" alt="" width="96"></p>
 
 # Modified Connector
 
