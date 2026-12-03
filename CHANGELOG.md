@@ -6,6 +6,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-03
+
 ### Changed
 
 - One name everywhere: "modified Shop" / "modified Shops" (apps screen, workspace, doctype labels, guide).
@@ -62,5 +64,6 @@ First release.
 - German setup guide, also served on the site at `/modified-shop-guide`, and German translation.
 - CI: ruff and the server test suite on every push and pull request.
 
-[Unreleased]: https://github.com/hotfix/frappe-modified-connector/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/hotfix/frappe-modified-connector/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/hotfix/frappe-modified-connector/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/hotfix/frappe-modified-connector/releases/tag/v0.1.0
