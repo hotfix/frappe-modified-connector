@@ -15,6 +15,7 @@ All notable changes to this project are documented here. The format follows
 - A new shop prefills warehouse, customer group and territory from the site settings; the status and carrier
   defaults say they are assumptions until the shop data is loaded.
 - The disabled shop shows its statistics and a warning; the new-shop hint no longer promises buttons that are not there yet.
+- **Test Connection** now returns only the user name (no raw shop answer); a patch gives existing Sync Log rows a title.
 - Shop list also shows company and last import; the Sales Invoice tracking prompt says the customer is notified.
 
 ### Added

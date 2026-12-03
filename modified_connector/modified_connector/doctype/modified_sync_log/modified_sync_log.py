@@ -16,8 +16,8 @@ class ModifiedSyncLog(Document):
 
 def log_title(operation: str | None, reference: str | None) -> str:
 	"""Readable title for the form header, breadcrumbs and links, e.g. "Import 1234"."""
-	reference = _("Import run") if reference == order_import.RUN_REFERENCE else reference
-	return " ".join(part for part in (_(operation or ""), reference or "") if part)
+	reference = "Run" if reference == order_import.RUN_REFERENCE else reference
+	return " ".join(part for part in (operation, reference or "") if part)
 
 
 def can_retry(doc) -> bool:

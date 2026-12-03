@@ -400,15 +400,23 @@ function take_over_missing_items(frm) {
 
 // Prefill empty defaults of a new shop from the site's settings.
 function set_new_shop_defaults(frm) {
+	// Only values that pass the server validation: no group nodes, warehouse of the shop's company.
 	const sources = {
-		warehouse: ["Stock Settings", "default_warehouse"],
-		customer_group: ["Selling Settings", "customer_group"],
-		territory: ["Selling Settings", "territory"],
+		warehouse: ["Stock Settings", "default_warehouse", "Warehouse"],
+		customer_group: ["Selling Settings", "customer_group", "Customer Group"],
+		territory: ["Selling Settings", "territory", "Territory"],
 	};
-	for (const [fieldname, [doctype, field]] of Object.entries(sources)) {
+	for (const [fieldname, [settings, field, doctype]] of Object.entries(sources)) {
 		if (frm.doc[fieldname]) continue;
-		frappe.db.get_single_value(doctype, field).then((value) => {
-			if (value && frm.is_new() && !frm.doc[fieldname]) frm.set_value(fieldname, value);
+		frappe.db.get_single_value(settings, field).then((value) => {
+			if (!value) return;
+			const fields = fieldname === "warehouse" ? ["is_group", "company"] : ["is_group"];
+			frappe.db.get_value(doctype, value, fields).then((r) => {
+				const v = (r && r.message) || {};
+				if (cint(v.is_group)) return;
+				if (fieldname === "warehouse" && v.company && v.company !== frm.doc.company) return;
+				if (frm.is_new() && !frm.doc[fieldname]) frm.set_value(fieldname, value);
+			});
 		});
 	}
 }

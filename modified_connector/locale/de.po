@@ -152,12 +152,12 @@ msgstr "modified-Shop-Protokoll"
 #: modified_connector/sync/order_import.py:75
 #, python-brace-format
 msgid "Modified order import failed: {0}"
-msgstr "Import der Modified-Bestellung fehlgeschlagen: {0}"
+msgstr "Import der modified-Shop-Bestellung fehlgeschlagen: {0}"
 
 #: modified_connector/sync/stock.py:99 modified_connector/sync/stock.py:170
 #, python-brace-format
 msgid "Modified stock push failed: {0}"
-msgstr "Bestandsübertragung an Modified fehlgeschlagen: {0}"
+msgstr "Bestandsübertragung an den modified Shop fehlgeschlagen: {0}"
 
 #: modified_connector/sync/order_import.py:221
 #, python-brace-format
@@ -813,7 +813,7 @@ msgid "imported later as {0}"
 msgstr "später importiert als {0}"
 
 msgid "DHL carrier not configured in Modified Shop {0}"
-msgstr "DHL-Versanddienstleister im Modified-Shop {0} nicht konfiguriert"
+msgstr "DHL-Versanddienstleister im modified Shop {0} nicht konfiguriert"
 
 msgid "Warehouse {0} is a group warehouse. Select a warehouse that holds stock."
 msgstr "Lager {0} ist ein Gruppenlager. Wählen Sie ein Lager, das Bestand führt."
